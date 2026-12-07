@@ -14,7 +14,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building application'
-                sh 'cat app.txt'
+                sh 'cat demo.txt'
             }
         }
 
