@@ -21,7 +21,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Testing application'
-                sh 'test -f app.txt'
+                sh 'test -f demo.txt'
                 echo 'Test successful'
             }
         }
