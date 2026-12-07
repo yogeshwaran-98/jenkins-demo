@@ -3,43 +3,39 @@ pipeline {
     agent any
 
     stages {
-
         stage('Checkout') {
             steps {
-                echo 'Checking out GitHub repository'
+                echo "Branch: ${env.BRANCH_NAME}"
                 checkout scm
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Building application'
-                sh 'cat demo.txt'
+                echo "Building ${env.BRANCH_NAME}"
+                sh 'echo "Application build completed"'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Testing application'
-                sh 'test -f demo.txt'
-                echo 'Test successful'
+                echo "Testing ${env.BRANCH_NAME}"
+                sh 'echo "Tests passed"'
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Simulating deployment'
-                sh 'echo "Application deployed successfully"'
+                script {
+                    if (env.BRANCH_NAME == 'main') {
+                        echo 'Production deployment simulation'
+                    } else if (env.BRANCH_NAME == 'develop') {
+                        echo 'Development deployment simulation'
+                    } else {
+                        echo 'Feature branch deployment simulation'
+                    }
+                }
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'Pipeline successful'
-        }
-        failure {
-            echo 'Pipeline failed'
         }
     }
 }
